@@ -1,0 +1,11 @@
+node_modules
+dist
+*.local
+.DS_Store
+npm-debug.log*
+
+# local artifacts
+_shots/
+mockup/
+src.zip
+pic9262764.webp

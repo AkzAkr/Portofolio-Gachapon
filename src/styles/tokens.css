@@ -1,0 +1,32 @@
+/* Token desain — wajib sama dengan Mockup-new.html. Satu tema terang by design. */
+
+:root {
+  color-scheme: light;
+  --paper: #fff6dc;
+  --card: #fffdf4;
+  --ink: #1b2559;
+  --ink-soft: #434d80;
+  --line: #1b2559;
+  --shade: #1b2559;
+  --dot: rgba(27, 37, 89, 0.1);
+  --red-text: #c0281d;
+  --focus: #2b5be0;
+  --red: #e5382c;
+  --yellow: #ffd426;
+  --teal: #2bb3ae;
+  --purple: #6d4fb3;
+  --green: #35a05f;
+  --navy: #1b2559;
+  --sky: #5cc8f0;
+  --pink: #ff8fb1;
+  --mint: #8ee0b5;
+  --orange: #ff9f3d;
+  --cream: #fff8e6;
+  --glass: #cdebf3;
+  --band: #1b2559;
+
+  --f-display: 'Dela Gothic One', 'Zen Maru Gothic', 'Hiragino Sans', 'Yu Gothic', system-ui,
+    sans-serif;
+  --f-body: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Yu Gothic', system-ui, sans-serif;
+  --f-label: 'DotGothic16', 'MS Gothic', ui-monospace, monospace;
+}

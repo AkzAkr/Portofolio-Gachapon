@@ -1,0 +1,225 @@
+/* Navbar dock kapsul (opsi B2). Dimuat setelah sections.css & hero.css (lihat main.tsx).
+   Susunan halaman: ticker kuning di paling atas, lalu dock putih berbentuk pil yang
+   melayang di atas hero dan menempel di atas layar saat scroll.
+   Header berukuran 0 px (sticky), jadi hero memberi ruang sendiri lewat --dock-h. */
+
+:root {
+  --ticker-h: 41px; /* 4px garis atas + 33px isi + 4px garis bawah */
+  --dock-bar: 68px; /* tinggi pil */
+  --dock-gap: 20px; /* jarak ticker -> pil saat di posisi awal */
+  --dock-stick: 12px; /* jarak pil dari tepi atas layar saat menempel */
+  --dock-h: calc(var(--dock-gap) + var(--dock-bar)); /* ruang yang dipakai dock di atas hero */
+}
+@media (max-width: 720px) {
+  :root {
+    --dock-bar: 60px;
+    --dock-gap: 12px;
+  }
+}
+
+/* anchor (#karya dst.) berhenti di bawah dock, bukan tertutup */
+html {
+  scroll-padding-top: calc(
+    var(--dock-stick) + var(--dock-bar) + 8px + env(safe-area-inset-top, 0px)
+  );
+}
+
+/* ticker sekarang di paling atas: butuh garis atas juga */
+.ticker {
+  border-top: 4px solid var(--line);
+}
+
+/* ---- dock ---- */
+.dock {
+  position: sticky;
+  top: calc(var(--dock-stick) - var(--dock-gap) + env(safe-area-inset-top, 0px));
+  z-index: 55; /* di atas scrollbar kustom (50), di bawah dialog (60) dan loader (80) */
+  height: 0;
+}
+.dock-bar {
+  position: absolute;
+  top: var(--dock-gap);
+  left: 0;
+  right: 0;
+  width: min(1080px, calc(100% - 72px)); /* sisakan ruang untuk scrollbar kustom */
+  height: var(--dock-bar);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 10px 0 22px;
+  background: var(--card);
+  border: 3px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 5px 5px 0 var(--shade);
+}
+.dock-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  font: 400 18px/1 var(--f-display);
+}
+
+.dock-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dock-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 14.5px;
+  line-height: 1;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s,
+    border-color 0.12s;
+}
+.dock-nav i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid var(--line);
+}
+.dock-nav b {
+  display: none; /* kanji hanya dipakai di panel mobile */
+}
+.dock-nav a:hover {
+  border-color: var(--line);
+  transform: translate(-1px, -1px);
+}
+.dock-nav a:active {
+  transform: translate(1px, 1px);
+}
+.dock-nav a.on {
+  background: var(--c);
+  border-color: var(--line);
+  box-shadow: 2px 2px 0 var(--shade);
+}
+.dock-nav a.hot {
+  margin-left: 8px;
+  padding: 11px 22px;
+  background: var(--red-text); /* merah lebih gelap supaya teks krem kontras */
+  color: var(--cream);
+  border-color: var(--line);
+}
+.dock-nav a.hot i {
+  display: none;
+}
+.dock-nav a.hot.on {
+  box-shadow: 3px 3px 0 var(--shade);
+}
+
+.dock-btn {
+  display: none;
+}
+
+/* ---- layar sempit: hamburger + panel ---- */
+@media (max-width: 720px) {
+  .dock-bar {
+    width: auto;
+    left: 12px;
+    right: 12px;
+    padding: 0 7px 0 16px;
+  }
+  .dock-logo {
+    gap: 8px;
+    font-size: 16px;
+  }
+  .dock-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    color: var(--navy);
+    background: var(--yellow);
+    border: 3px solid var(--line);
+    border-radius: 50%;
+    box-shadow: 2px 2px 0 var(--shade);
+    cursor: pointer;
+  }
+  .dock-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--shade);
+  }
+
+  .dock-nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 14px;
+    background: var(--card);
+    border: 3px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 5px 5px 0 var(--shade);
+  }
+  .dock.is-open .dock-nav {
+    display: grid;
+  }
+  .dock-nav a,
+  .dock-nav a.hot {
+    justify-content: space-between;
+    min-height: 48px;
+    margin: 0;
+    padding: 8px 14px;
+    background: var(--c);
+    border: 3px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 3px 3px 0 var(--shade);
+    font-size: 16px;
+  }
+  .dock-nav a.hot {
+    grid-column: span 2;
+    background: var(--red-text);
+    color: var(--cream);
+  }
+  .dock-nav a:hover {
+    transform: none;
+  }
+  .dock-nav a:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--shade);
+  }
+  .dock-nav a.on {
+    outline: 3px dashed var(--line);
+    outline-offset: 3px;
+  }
+  .dock-nav i {
+    display: none;
+  }
+  .dock-nav b {
+    display: block;
+    font: 900 24px/1 var(--f-body);
+  }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .dock.is-open .dock-nav {
+    animation: dockpop 0.18s ease-out;
+  }
+}
+@keyframes dockpop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

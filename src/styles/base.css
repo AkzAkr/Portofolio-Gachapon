@@ -1,0 +1,9 @@
+/* Reset kecil dari kepala Mockup-new.html (sisanya ada di sections.css). */
+
+img {
+  max-width: 100%;
+}
+
+[hidden]:not([hidden='until-found' i]) {
+  display: none !important;
+}

@@ -1,0 +1,386 @@
+/* Hero opsi C: kapsul raksasa. Judul ada di dalam kapsul miring, mesin gacha tetap di kanan.
+   Semua kelas berawalan hc- supaya tidak bentrok dengan blok hero lama di sections.css.
+   Dimuat setelah sections.css (lihat main.tsx). */
+
+.hc {
+  --hc-ground: 76px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--mint);
+  border-bottom: 4px solid var(--line);
+}
+.hc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: radial-gradient(rgba(27, 37, 89, 0.14) 1.6px, transparent 1.8px);
+  background-size: 18px 18px;
+}
+/* trotoar krem tempat mesin berdiri */
+.hc::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  height: var(--hc-ground);
+  background: var(--paper);
+  border-top: 4px solid var(--line);
+}
+
+.hc-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 32px clamp(24px, 5vw, 72px);
+  max-width: 1280px;
+  padding-left: clamp(20px, 4vw, 56px);
+  padding-right: clamp(20px, 4vw, 56px);
+  padding-top: calc(var(--dock-h) + clamp(12px, 2vh, 24px)); /* ruang untuk dock yang melayang */
+  min-height: min(calc(100svh - var(--ticker-h)), 820px);
+}
+
+.hc-copy {
+  align-self: center;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3.6vh, 34px);
+  padding-bottom: calc(var(--hc-ground) + 28px);
+}
+
+/* ---- kapsul raksasa ---- */
+.hc-pw {
+  width: 100%;
+  max-width: 780px;
+  padding: 10px 12px 14px 0;
+}
+.hc-pill {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 2.6;
+  overflow: hidden;
+  background: var(--cream);
+  border: 5px solid var(--navy);
+  border-radius: 999px;
+  box-shadow: 10px 10px 0 var(--navy);
+  transform: rotate(-2.5deg);
+}
+.hc-pl {
+  flex: 1.45 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1cqw;
+  padding: 2.4cqw 2cqw 0 7.3cqw;
+}
+.hc-tag {
+  font: 400 clamp(11px, 2.1cqw, 17px) / 1.3 var(--f-label);
+  letter-spacing: 0.06em;
+}
+.hc-hi {
+  font-weight: 900;
+  font-size: clamp(14px, 2.7cqw, 22px);
+  line-height: 1.2;
+}
+.hc-name {
+  font: 400 clamp(34px, 8.6cqw, 70px) / 1 var(--f-display);
+  letter-spacing: -0.015em;
+  color: var(--navy);
+}
+.hc-name span {
+  display: block;
+}
+.hc-seam {
+  flex: 0 0 5px;
+  background: var(--navy);
+}
+.hc-pr {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5cqw;
+  padding-right: 6.8cqw;
+  background: var(--red);
+}
+.hc-kanji {
+  font: 400 clamp(90px, 24.4cqw, 200px) / 1 var(--f-display);
+  color: var(--cream);
+}
+.hc-kar {
+  padding: 0.4cqw 1.7cqw;
+  background: var(--cream);
+  color: var(--navy);
+  border: 3px solid var(--navy);
+  border-radius: 999px;
+  font: 400 clamp(11px, 2cqw, 16px) / 1.4 var(--f-label);
+  letter-spacing: 0.12em;
+}
+.hc-gloss {
+  position: absolute;
+  left: 15cqw;
+  top: 1.3cqw;
+  width: 15cqw;
+  height: 2.6cqw;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+/* ---- teks pendukung + tombol ---- */
+.hc-sub {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+.hc-lede {
+  max-width: 580px;
+  font-size: clamp(16px, 1.5vw, 19px);
+  font-weight: 500;
+  line-height: 1.65;
+}
+.hc-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+}
+.hc-cta .btn {
+  --b: var(--navy);
+  min-height: 56px;
+  padding: 0 28px;
+  font-size: clamp(16px, 1.5vw, 20px);
+  font-weight: 900;
+  border-width: 4px;
+  box-shadow: 0 6px 0 var(--navy);
+}
+.hc-cta .btn-main {
+  background: var(--red);
+  color: var(--cream);
+}
+.hc-cta .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--navy);
+}
+.hc-cta .btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--navy);
+}
+.hc-cta .btn-sm {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 14px;
+  box-shadow: 0 4px 0 var(--navy);
+}
+
+/* ---- mesin (tidak diubah, hanya ukuran dan tempat berdiri) ---- */
+.hc-stage {
+  position: relative;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hc-stage::before {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: calc(var(--hc-ground) - 11px);
+  height: 22px;
+  background: radial-gradient(ellipse at center, rgba(27, 37, 89, 0.34), transparent 70%);
+}
+.hc #machine {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: clamp(300px, calc(100svh - 100px - var(--hc-ground) - 56px), 540px);
+  aspect-ratio: 320 / 456;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.hc-ui {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--hc-ground);
+  padding: 10px 0 6px;
+}
+/* status = layar LED */
+.hc .status {
+  max-width: 100%;
+  background-color: #0a0f2e;
+  background-image: radial-gradient(rgba(255, 212, 38, 0.16) 1px, transparent 1.4px);
+  background-size: 5px 5px;
+  color: var(--yellow);
+  border: 3px solid var(--navy);
+  border-radius: 8px;
+  letter-spacing: 0.06em;
+  box-shadow: 3px 3px 0 var(--navy);
+  font-size: 13px;
+  line-height: 1.35;
+  min-height: 0;
+  padding: 5px 12px;
+}
+
+.hc-sticker {
+  position: absolute;
+  z-index: 2;
+  right: -22px;
+  top: 6%;
+  padding: 5px 14px;
+  background: var(--yellow);
+  color: var(--navy);
+  border: 3px solid var(--navy);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--navy);
+  font: 400 clamp(15px, 1.5vw, 20px) / 1.3 var(--f-display);
+  white-space: nowrap;
+  transform: rotate(7deg);
+}
+.hc-fc {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  animation: bob 3.4s ease-in-out infinite;
+}
+.hc-fc1 {
+  left: -40px;
+  top: 22%;
+  width: clamp(44px, 4.4vw, 64px);
+  rotate: -14deg;
+}
+.hc-fc2 {
+  right: -20px;
+  bottom: 30%;
+  width: clamp(34px, 3.4vw, 48px);
+  rotate: 18deg;
+  animation-delay: -1.7s;
+}
+
+/* ---- laptop pendek (mis. 1366x768): padatkan supaya mesin dan status muat satu layar ---- */
+@media (min-width: 1001px) and (max-height: 820px) {
+  .hc {
+    --hc-ground: 64px;
+  }
+  .hc-in {
+    padding-top: calc(var(--dock-h) + clamp(8px, 1.6vh, 16px));
+  }
+  .hc-copy {
+    gap: 16px;
+  }
+  .hc-sub {
+    gap: 16px;
+  }
+  .hc-copy {
+    padding-bottom: calc(var(--hc-ground) + 20px);
+  }
+  .hc-pw {
+    max-width: 680px;
+  }
+  .hc-lede {
+    max-width: 760px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .hc-cta .btn {
+    min-height: 52px;
+  }
+}
+
+/* ---- layar sedang / sempit: satu kolom ---- */
+@media (max-width: 1000px) {
+  .hc-in {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .hc-copy {
+    padding-bottom: 8px;
+  }
+  .hc-stage {
+    justify-self: center;
+  }
+  .hc #machine {
+    height: clamp(300px, 52vh, 460px);
+  }
+  .hc-fc1 {
+    left: -24px;
+  }
+  .hc-sticker {
+    right: -14px;
+  }
+}
+
+/* ponsel: kapsul jadi tegak, dua bagian ditumpuk */
+@media (max-width: 640px) {
+  .hc-pill {
+    aspect-ratio: auto;
+    flex-direction: column;
+    border-radius: 44px;
+    box-shadow: 6px 6px 0 var(--navy);
+  }
+  .hc-pl {
+    flex: none;
+    gap: 6px;
+    padding: 28px 24px 22px;
+  }
+  .hc-tag {
+    font-size: 12px;
+  }
+  .hc-hi {
+    font-size: 16px;
+  }
+  .hc-name {
+    font-size: clamp(44px, 17cqw, 72px);
+  }
+  .hc-seam {
+    flex: 0 0 5px;
+    width: auto;
+  }
+  .hc-pr {
+    flex: none;
+    flex-direction: row;
+    justify-content: center;
+    gap: 14px;
+    padding: 6px 24px;
+  }
+  .hc-kanji {
+    font-size: clamp(72px, 24cqw, 110px);
+  }
+  .hc-kar {
+    font-size: 13px;
+    padding: 2px 12px;
+  }
+  .hc-gloss {
+    left: 12cqw;
+    top: 3cqw;
+    width: 24cqw;
+    height: 5cqw;
+  }
+  .hc-pw {
+    padding-right: 6px;
+  }
+  .hc-cta .btn {
+    padding: 0 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-fc {
+    animation: none;
+  }
+}

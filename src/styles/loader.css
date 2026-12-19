@@ -1,0 +1,363 @@
+/* ===== Loader palang kereta (port dari 'Loading konsep 3 – Palang kereta.html') =====
+   Semua selector di-scope ke #loader dan elemen loader memakai prefix `ld-`
+   agar tidak menabrak class halaman utama (.track ticker, .train/.led Journey,
+   .pave, dst.). Keyframes unik: lampA/kon/sfx. */
+#loader {
+  --sky: #5cc8f0;
+  --mint: #8ee0b5;
+  --pave: 22dvh;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 3px, transparent 4px) 0 0 / 30px 30px, var(--sky);
+}
+#loader[hidden] {
+  display: none;
+}
+#loader.is-fade {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+/* tanah + jalan */
+#loader .pave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--pave);
+  border-top: 4px solid var(--navy);
+  background: linear-gradient(var(--cream) 0 52%, var(--mint) 52%);
+}
+#loader .pave::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  bottom: 0;
+  border-top: 4px solid var(--navy);
+  background: repeating-linear-gradient(90deg, transparent 0 78px, rgba(27, 37, 89, 0.3) 78px 80px);
+}
+#loader .ld-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--pave) - 7dvh - 8px);
+  height: 10px;
+  z-index: 1;
+  background:
+    linear-gradient(var(--navy), var(--navy)) 0 0 / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, var(--navy) 0 10px, transparent 10px 34px) 0 6px / 100% 4px no-repeat;
+}
+
+/* tombol atas */
+#loader .loader-bar {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 0;
+}
+#loader .loader-bar .btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  box-shadow: 2px 2px 0 var(--shade);
+}
+
+/* papan LED */
+#loader .ld-led {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: calc(58px + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  width: min(66vw, 260px);
+  background: #0a0f2e;
+  border: 4px solid var(--navy);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--navy);
+  padding: 6px 12px 8px;
+  text-align: center;
+}
+#loader .ld-led small {
+  display: block;
+  font: 12px var(--f-label);
+  color: var(--yellow);
+  opacity: 0.85;
+  letter-spacing: 0.06em;
+}
+#loader .ld-led .digits {
+  display: grid;
+  font: clamp(28px, 5.4dvh, 44px) / 1.1 var(--f-label);
+  color: var(--yellow);
+  text-shadow: 0 0 10px rgba(255, 212, 38, 0.65);
+}
+#loader .ld-led .digits > * {
+  grid-area: 1 / 1;
+  text-align: right;
+}
+#loader .ld-led .ghost {
+  opacity: 0.13;
+  text-shadow: none;
+}
+#loader .ld-led .meta {
+  display: block;
+  margin-top: 2px;
+  font: 700 12px var(--f-body);
+  color: var(--cream);
+  text-align: left;
+}
+
+/* tiang palang */
+#loader .pole {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(var(--pave) - 3dvh);
+  height: min(42dvh, 340px);
+  aspect-ratio: 1 / 3;
+  --gap: clamp(4px, 3vw, 40px);
+}
+#loader .pole.l {
+  left: var(--gap);
+}
+#loader .pole.r {
+  right: var(--gap);
+  transform: scaleX(-1);
+}
+#loader .pole svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#loader .lamp {
+  fill: #7a1f1a;
+}
+#loader.is-ring .lamp.a {
+  animation: lampA 0.8s steps(1) infinite;
+}
+#loader.is-ring .lamp.b {
+  animation: lampA 0.8s steps(1) infinite -0.4s;
+}
+@keyframes lampA {
+  0% {
+    fill: #ff3b2e;
+    filter: drop-shadow(0 0 7px #ff3b2e);
+  }
+  50% {
+    fill: #7a1f1a;
+    filter: none;
+  }
+}
+#loader .arm {
+  position: absolute;
+  left: 50%;
+  top: 41.67%;
+  width: max(90px, calc(47vw - 80px));
+  height: 16px;
+  margin-top: -8px;
+  transform-origin: 0 50%;
+  border: 3px solid var(--navy);
+  border-radius: 8px;
+  background: repeating-linear-gradient(90deg, var(--red) 0 22px, var(--cream) 22px 44px);
+  transform: rotate(-78deg);
+  transition: transform 0.75s cubic-bezier(0.5, 1.6, 0.6, 1);
+}
+#loader .arm::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 3px solid var(--navy);
+}
+#loader.is-down .arm {
+  transform: rotate(0);
+}
+
+/* カンカン */
+#loader .kan {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  bottom: calc(var(--pave) + 31dvh);
+  font: 400 clamp(22px, 5dvh, 38px) / 1 var(--f-display);
+  color: #ff9f3d;
+  -webkit-text-stroke: 6px var(--navy);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--navy);
+  opacity: 0;
+}
+#loader .kan.l {
+  left: calc(clamp(4px, 3vw, 40px) + min(42dvh, 340px) / 3 + 4px);
+}
+#loader .kan.r {
+  right: calc(clamp(4px, 3vw, 40px) + min(42dvh, 340px) / 3 + 4px);
+}
+#loader.is-ring .kan {
+  animation: kon 0.8s steps(1) infinite;
+}
+#loader.is-ring .kan.r {
+  animation-delay: -0.4s;
+}
+@keyframes kon {
+  0% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1.1);
+  }
+  50% {
+    opacity: 0;
+    transform: rotate(-8deg) scale(0.8);
+  }
+}
+
+/* kereta */
+#loader .ld-train {
+  position: absolute;
+  z-index: 2;
+  left: 100%;
+  bottom: calc(var(--pave) - 7dvh);
+  display: flex;
+  gap: 8px;
+  --h: clamp(92px, 26dvh, 200px);
+  will-change: transform;
+}
+#loader .car {
+  position: relative;
+  flex: none;
+  width: calc(var(--h) * 2.1);
+  height: var(--h);
+  display: flex;
+  gap: 4%;
+  justify-content: center;
+  padding-top: calc(var(--h) * 0.14);
+  background: var(--cream);
+  border: 4px solid var(--navy);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--navy);
+}
+#loader .car:first-child {
+  border-radius: calc(var(--h) * 0.5) 14px 14px 14px;
+}
+#loader .car::before {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -13px;
+  height: 13px;
+  background: var(--navy);
+  border-radius: 0 0 10px 10px;
+}
+#loader .car::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20%;
+  height: 15%;
+  background: var(--stripe, var(--teal));
+  border-top: 3px solid var(--navy);
+  border-bottom: 3px solid var(--navy);
+}
+#loader .car i {
+  width: 17%;
+  height: 38%;
+  background: #5cc8f0;
+  border: 3px solid var(--navy);
+  border-radius: 6px;
+}
+#loader .car:nth-child(2) {
+  --stripe: var(--red);
+}
+#loader .car:nth-child(3) {
+  --stripe: var(--yellow);
+}
+#loader .sfx-train {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 44%;
+  margin-left: -3.6em;
+  font: 400 clamp(24px, 6dvh, 46px) / 1 var(--f-display);
+  color: var(--yellow);
+  -webkit-text-stroke: 7px var(--navy);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--navy);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#loader .sfx-train.on {
+  animation: sfx 1.2s ease-out forwards;
+}
+@keyframes sfx {
+  0% {
+    opacity: 1;
+    transform: scale(0) rotate(-8deg);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.2) rotate(-6deg);
+  }
+  30% {
+    transform: scale(1) rotate(-6deg);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05) rotate(-6deg);
+  }
+}
+
+/* teks tersembunyi untuk pembaca layar */
+#loader .vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* tepi sapuan di ekor kereta (pita peringatan) — di luar #loader (saudara), nama unik */
+.ld-edge {
+  position: fixed;
+  z-index: 90;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  pointer-events: none;
+  border-left: 3px solid var(--navy);
+  border-right: 3px solid var(--navy);
+  background: repeating-linear-gradient(45deg, var(--navy) 0 8px, var(--yellow) 8px 16px);
+}
+.ld-edge[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loader .arm {
+    transition: none;
+  }
+  #loader.is-ring .lamp,
+  #loader.is-ring .kan {
+    animation: none !important;
+  }
+  #loader .ld-train,
+  .ld-edge {
+    display: none;
+  }
+}
