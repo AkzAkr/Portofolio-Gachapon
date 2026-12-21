@@ -62,4 +62,19 @@ export const WORKS_GAME = defineWorks('game', [
     tags: ['Luau', 'Roblox Studio', 'Game Systems'],
     link: '',
   },
+  {
+    id: 13,
+    rarity: 'R',
+    featured: true,
+    kanji: '森', // Kanji untuk "Rumah"
+    c: ['#42ffc0', '#52bed1'], // Sesuaikan palet warna kapsulnya
+    status: 'Live', // Ganti 'Beta' jika masih tahap pengujian
+    mock: 'typing',
+    img: '/works/Game/Forest-Chat.webp', // Ganti dengan path gambar yang sesuai
+    title: 'Forest Voice Chat',
+    cat: 'Game Sosial & Virtual Hangout',
+    desc: 'Game hangout multi-platform di Roblox (PC, Mobile, Konsol, VR). Saya menangani pemrograman sistem utama menggunakan Luau, mencakup mekanik memancing, sistem peliharaan, pemutar musik, animasi emote, hingga fitur panggung interaktif.',
+    tags: ['Luau', 'Roblox Studio', 'Game Systems'],
+    link: '',
+  },
 ])
